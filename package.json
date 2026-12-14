@@ -1,0 +1,28 @@
+{
+  "name": "m365-intune-powershell-guard",
+  "displayName": "M365 & Intune PowerShell Safety Guard",
+  "description": "Catch deprecated MSOnline/AzureAD cmdlets, risky unguarded Graph mutations, and hardcoded secrets in PowerShell & Intune JSON files.",
+  "version": "0.1.0",
+  "publisher": "kaitiaki-it",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Linters", "Programming Languages", "Other"],
+  "keywords": ["microsoft 365", "intune", "powershell", "microsoft graph", "sysadmin", "msp"],
+  "activationEvents": ["onLanguage:powershell", "onLanguage:json"],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      { "command": "m365Guard.activatePro", "title": "M365 Guard: Activate Pro License Key" },
+      { "command": "m365Guard.exportWorkspaceReport", "title": "M365 Guard (Pro): Export Workspace Audit Report" }
+    ],
+    "configuration": {
+      "title": "M365 & Intune PowerShell Guard",
+      "properties": {
+        "m365Guard.gumroadProductId": {
+          "type": "string",
+          "default": "REPLACE_WITH_GUMROAD_PRODUCT_ID",
+          "description": "Gumroad Product ID for Pro license verification."
+        }
+      }
+    }
+  }
+}
